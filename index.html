@@ -116,25 +116,35 @@ const badge=()=>adm?'<span style="color:var(--gold)">🎅 Admin</span>':ON?(LS?'
 const BO=m=>m.bo||S.bo||3,NEED=m=>Math.floor(BO(m)/2)+1,TG=m=>(m.tg&&m.tg[m.sets.length])||(BO(m)>1&&BO(m)%2&&m.sets.length>=BO(m)?(m.ptl||S.ptl||15):(m.pts||S.pts||25)),boT=m=>BO(m)==1?'set único':BO(m)%2?'melhor de '+BO(m)+' sets':BO(m)+' sets (todos jogados)';
 const norm=s=>{s.ng=s.ng||0;s.gm=s.gm||{};s.bkp=s.bkp||{};s.fmt=s.fmt||'rr';s.bo=s.bo||3;s.pts=s.pts||25;s.ptl=s.ptl||15;if(s.d2===undefined)s.d2=true;s.pl=s.pl||[];s.tm=s.tm||[];s.mt=s.mt||[];s.rs=s.rs||[];s.tm.forEach(t=>t.a=t.a||[]);s.mt.forEach(m=>{m.log=m.log||[];m.sets=m.sets||[[0,0]]});return s};norm(S);
 const stash=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const saveQ=()=>{fillBr();bkSync();stash();if(ON&&adm){clearTimeout(pt);pt=setTimeout(push,250)}};
+const saveQ=()=>{fillBr();bkSync();stash();if(ON&&adm){clearTimeout(pt);pt=setTimeout(push,40)}};
 const save=()=>{saveQ();render()};
-async function push(){try{const{tmr,rs,bk,...p}=S;await fetch(`${CFG.db}/state.json?auth=${await token()}`,{method:'PUT',body:JSON.stringify(p)})}catch(e){}}
+async function push(){try{const{tmr,rs,bk,...p}=S;await fetch(`${CFG.db}/state.json?auth=${await token()}`,{method:'PUT',body:JSON.stringify(p),keepalive:true})}catch(e){}}
 async function authReq(u,b,ct){return(await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:b})).json()}
 const setTok=(t,r,e)=>{tok=t;rtk=r;exp=Date.now()+(+e-60)*1000;localStorage.setItem('tnv-rt',r)};
 async function signIn(pw){try{const d=await authReq(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${CFG.key}`,JSON.stringify({email:CFG.email,password:pw,returnSecureToken:true}),'application/json');if(!d.idToken)return false;setTok(d.idToken,d.refreshToken,d.expiresIn);return true}catch(e){notify('Sem conexão com o servidor.');return false}}
 async function token(){if(Date.now()<exp)return tok;const d=await authReq(`https://securetoken.googleapis.com/v1/token?key=${CFG.key}`,'grant_type=refresh_token&refresh_token='+rtk,'application/x-www-form-urlencoded');if(!d.id_token)throw Error('bad');setTok(d.id_token,d.refresh_token,d.expires_in);return tok}
+function applyState(st){if(!adm&&st){const{tmr,bk}=S;S=norm({...st,tmr,bk,rs:S.rs})}stash();LS=1;LE='';$('adm').innerHTML=badge();const el=document.activeElement;if(!el||!/INPUT|TEXTAREA|SELECT/.test(el.tagName))render()}
 async function pull(){try{
-  const[a,b]=await Promise.all([fetch(CFG.db+'/state.json'),fetch(CFG.db+'/rs.json')]);
+  const q='?t='+Date.now();
+  const[a,b]=await Promise.all([fetch(CFG.db+'/state.json'+q,{cache:'no-store'}),fetch(CFG.db+'/rs.json'+q,{cache:'no-store'})]);
   if(!a.ok||!b.ok)throw Error(a.ok?b.status:a.status);
-  const st=await a.json(),rs=await b.json();LS=1;LE='';
+  const st=await a.json(),rs=await b.json();
   S.rs=Object.entries(rs||{}).map(([id,v])=>({id,...v})).sort((x,y)=>x.t-y.t);
-  if(!adm&&st){const{tmr,bk}=S;S=norm({...st,tmr,bk,rs:S.rs})}
-  stash();$('adm').innerHTML=badge();const el=document.activeElement;if(!el||!/INPUT|TEXTAREA|SELECT/.test(el.tagName))render()}
+  applyState(st)}
   catch(e){LS=0;LE=String(e.message);$('adm').innerHTML=badge()}}
-function listen(){let d;const f=()=>{clearTimeout(d);d=setTimeout(pull,250)};
-  ['state','rs'].forEach((n,i)=>{try{const es=new EventSource(`${CFG.db}/${n}.json`);es.addEventListener('put',f);es.addEventListener('patch',f);
-    if(!i){es.onopen=()=>{SO=1;LS=1;$('adm').innerHTML=badge()};es.onerror=()=>{SO=0}}}catch(e){}});
-  addEventListener('online',f);setInterval(()=>{if(!SO)pull()},8000);pull()}
+function listen(){let d;const f=()=>{clearTimeout(d);d=setTimeout(pull,40)};
+  try{
+    const esS=new EventSource(`${CFG.db}/state.json`);
+    const onSt=e=>{try{const p=JSON.parse(e.data);if(p&&p.path=='/'&&p.data&&typeof p.data=='object'){applyState(p.data);return}}catch(err){}f()};
+    esS.addEventListener('put',onSt);esS.addEventListener('patch',f);
+    esS.onopen=()=>{SO=1;LS=1;$('adm').innerHTML=badge()};
+    esS.onerror=()=>{SO=0}
+    const esR=new EventSource(`${CFG.db}/rs.json`);
+    esR.addEventListener('put',f);esR.addEventListener('patch',f);
+  }catch(e){}
+  addEventListener('online',pull);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+  setInterval(()=>{if(!SO||!LS)pull()},2000);pull()}
 const uid=()=>Math.random().toString(36).slice(2,9);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=i=>S.pl.find(p=>p.id==i)||{name:'—'};
