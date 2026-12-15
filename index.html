@@ -105,7 +105,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 
 // ---------- Estado ----------
 const K='torneio-novo-volei-v1';
-const CFG={db:'',key:'',email:'admin@novovolei.app'};
+const CFG={db:'https://pelada-novo-volei-default-rtdb.firebaseio.com',key:'AIzaSyBFvhayhKXyN8Vgu49WobaNJ1D9nGbHwWc',email:'admin@novovolei.app'};
 CFG.db=CFG.db.trim().replace(/\/+$/,'');CFG.key=CFG.key.trim();
 const ON=!!(CFG.db&&CFG.key),PWH='249c397bd8a39d88f70c9fe7f08fa2ffa292c1775209d8c0b0571e032bd13b65';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
