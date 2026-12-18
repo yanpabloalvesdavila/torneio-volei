@@ -26,8 +26,7 @@ nav button{flex:1;padding:.6rem 0;font-size:.7rem;color:var(--mut)}nav button.on
 table{width:100%;font-size:.85rem}th{color:var(--gold);text-align:center;padding:.3rem}td{text-align:center;padding:.4rem .2rem;border-top:1px solid #2c4686}td:nth-child(2){text-align:left}
 .chip{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .dg{position:fixed;pointer-events:none;z-index:99;background:var(--gold);color:var(--bg);font-weight:800;padding:.4rem .7rem;border-radius:.6rem;transform:translate(-50%,-130%);box-shadow:0 4px 14px #0008}
-[data-slot].hl polygon{fill:#5a4a00}
-[data-gslot].hl{box-shadow:0 0 0 2px #FFCC00,inset 0 0 18px #FFCC0044}
+[data-slot].hl polygon,[data-gslot].hl{fill:#5a4a00!important;background:#3a3000!important;box-shadow:0 0 0 2px #FFCC00}
 .chamfer{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .flake{position:absolute;top:-10%;color:#fff;opacity:.18;user-select:none;animation:fall linear infinite}
@@ -50,7 +49,6 @@ table{width:100%;font-size:.85rem}th{color:var(--gold);text-align:center;padding
   <!-- Logotipo Natalino Novo Vôlei -->
   <div class="mx-auto" style="max-width:440px">
     <svg viewBox="0 0 440 132" class="w-full block rounded-2xl shadow-lg" style="border:2px solid #FFCC00;background:linear-gradient(135deg,#081330 0%,#132a5c 60%,#1a3673 100%)">
-      <!-- Luzes de Natal no topo -->
       <path d="M0 10 Q110 24 220 10 T440 10" fill="none" stroke="#2c4686" stroke-width="2"/>
       <circle cx="45" cy="15" r="4" fill="#ef4444"/>
       <circle cx="110" cy="17" r="4" fill="#FFCC00"/>
@@ -59,14 +57,13 @@ table{width:100%;font-size:.85rem}th{color:var(--gold);text-align:center;padding
       <circle cx="330" cy="17" r="4" fill="#FFCC00"/>
       <circle cx="395" cy="15" r="4" fill="#22c55e"/>
 
-      <!-- Bola de Vôlei -->
+      <!-- Bola de Vôlei com Gorro de Natal -->
       <g transform="translate(66, 74)">
         <circle cx="0" cy="0" r="34" fill="#FFCC00" stroke="#0B1B3D" stroke-width="3"/>
         <path d="M-32 -8 Q0 -22 32 -8" fill="none" stroke="#0B1B3D" stroke-width="2.6"/>
         <path d="M-28 14 Q0 0 28 14" fill="none" stroke="#0B1B3D" stroke-width="2.6"/>
         <path d="M-10 -33 Q6 0 -10 33" fill="none" stroke="#0B1B3D" stroke-width="2.6"/>
         <path d="M12 -32 Q24 0 12 32" fill="none" stroke="#0B1B3D" stroke-width="2.6"/>
-        <!-- Gorro do Papai Noel na bola -->
         <g transform="translate(-4, -30) rotate(-14)">
           <path d="M-24 6 C-18 -24, 16 -28, 34 -6 C22 -4, 14 2, 18 6 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
           <rect x="-26" y="2" width="46" height="9" rx="4.5" fill="#ffffff"/>
@@ -74,13 +71,11 @@ table{width:100%;font-size:.85rem}th{color:var(--gold);text-align:center;padding
         </g>
       </g>
 
-      <!-- Textos do Logotipo -->
       <text x="122" y="45" fill="#FFCC00" font-size="11" font-weight="800" letter-spacing="2.5">CIRCUITO 4X4 · MENSALISTAS</text>
       <text x="120" y="77" fill="#ffffff" font-size="30" font-weight="900" letter-spacing="0.5">NOVO <tspan fill="#FFCC00">VÔLEI</tspan></text>
       <rect x="121" y="88" width="186" height="22" rx="11" fill="#dc2626"/>
       <text x="214" y="103" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" letter-spacing="1">🎄 EDIÇÃO DE NATAL 🎅</text>
       
-      <!-- Detalhes decorativos à direita -->
       <text x="392" y="65" font-size="22" text-anchor="middle">🎄</text>
       <text x="366" y="104" font-size="14" text-anchor="middle" opacity="0.85">❄️</text>
       <text x="410" y="102" font-size="16" text-anchor="middle" opacity="0.9">⭐</text>
@@ -103,14 +98,18 @@ try{const u=location.href.split('#')[0],man={name:"Torneio Novo Vôlei — Natal
 const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l)}catch(e){}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-// ---------- Estado ----------
+// ---------- Estado & Firebase ----------
 const K='torneio-novo-volei-v1';
-const CFG={db:'https://torneionovovolei-default-rtdb.firebaseio.com',key:'AIzaSyAgX-O0ooEOkwiCU4uxpR8ewPGIPPivvfA',email:'admin@novovolei.app'};
+const CFG={
+  db:'https://torneionovovolei-default-rtdb.firebaseio.com',
+  key:'AIzaSyAgX-O0ooEOkwiCU4uxpR8ewPGIPPivvfA',
+  email:'admin@novovolei.app'
+};
 CFG.db=CFG.db.trim().replace(/\/+$/,'');CFG.key=CFG.key.trim();
 const ON=!!(CFG.db&&CFG.key),PWH='249c397bd8a39d88f70c9fe7f08fa2ffa292c1775209d8c0b0571e032bd13b65';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 S=Object.assign({pl:[],tm:[],mt:[],rs:[],cur:null,tmr:{on:false,min:0},bo:3,pts:25,ptl:15,d2:true},S||{});delete S.pw;
-let tab='live',adm=false,T={run:false,sec:0},tok,rtk,exp=0,MODE='rand',MN=0,pt,LS=0,LE='',SO=0,BKV=null;
+let tab='live',adm=false,T={run:false,sec:0},tok,rtk,exp=0,MODE='rand',MN=0,pt,LS=0,LE='',SO=0,BKV='';
 const $=i=>document.getElementById(i),can=()=>adm||!ON;
 const badge=()=>adm?'<span style="color:var(--gold)">🎅 Admin</span>':ON?(LS?'<span style="color:#4ade80">🟢 Ao vivo</span>':'<span style="color:#fb923c">🟠 Reconectando…'+(LE=='401'||LE=='403'?' (sem permissão: confira as Regras)':LE=='404'?' (URL do banco incorreta?)':'')+'</span>'):'';
 const BO=m=>m.bo||S.bo||3,NEED=m=>Math.floor(BO(m)/2)+1,TG=m=>(m.tg&&m.tg[m.sets.length])||(BO(m)>1&&BO(m)%2&&m.sets.length>=BO(m)?(m.ptl||S.ptl||15):(m.pts||S.pts||25)),boT=m=>BO(m)==1?'set único':BO(m)%2?'melhor de '+BO(m)+' sets':BO(m)+' sets (todos jogados)';
@@ -118,40 +117,64 @@ const norm=s=>{s.ng=s.ng||0;s.gm=s.gm||{};s.bkp=s.bkp||{};s.fmt=s.fmt||'rr';s.bo
 const stash=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const saveQ=()=>{fillBr();bkSync();stash();if(ON&&adm){clearTimeout(pt);pt=setTimeout(push,40)}};
 const save=()=>{saveQ();render()};
-async function push(){try{const{tmr,rs,bk,...p}=S;await fetch(`${CFG.db}/state.json?auth=${await token()}`,{method:'PUT',body:JSON.stringify(p),keepalive:true})}catch(e){}}
+
+async function push(){try{const{tmr,rs,bk,...p}=S;await fetch(`${CFG.db}/state.json?auth=${await token()}`,{method:'PUT',keepalive:true,body:JSON.stringify(p)})}catch(e){}}
 async function authReq(u,b,ct){return(await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:b})).json()}
 const setTok=(t,r,e)=>{tok=t;rtk=r;exp=Date.now()+(+e-60)*1000;localStorage.setItem('tnv-rt',r)};
 async function signIn(pw){try{const d=await authReq(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${CFG.key}`,JSON.stringify({email:CFG.email,password:pw,returnSecureToken:true}),'application/json');if(!d.idToken)return false;setTok(d.idToken,d.refreshToken,d.expiresIn);return true}catch(e){notify('Sem conexão com o servidor.');return false}}
 async function token(){if(Date.now()<exp)return tok;const d=await authReq(`https://securetoken.googleapis.com/v1/token?key=${CFG.key}`,'grant_type=refresh_token&refresh_token='+rtk,'application/x-www-form-urlencoded');if(!d.id_token)throw Error('bad');setTok(d.id_token,d.refresh_token,d.expires_in);return tok}
-function applyState(st){if(!adm&&st){const{tmr,bk}=S;S=norm({...st,tmr,bk,rs:S.rs})}stash();LS=1;LE='';$('adm').innerHTML=badge();const el=document.activeElement;if(!el||!/INPUT|TEXTAREA|SELECT/.test(el.tagName))render()}
-async function pull(){try{
-  const q='?t='+Date.now();
-  const[a,b]=await Promise.all([fetch(CFG.db+'/state.json'+q,{cache:'no-store'}),fetch(CFG.db+'/rs.json'+q,{cache:'no-store'})]);
-  if(!a.ok||!b.ok)throw Error(a.ok?b.status:a.status);
-  const st=await a.json(),rs=await b.json();
+
+function applyRemoteState(st){
+  if(adm||!st)return;
+  const{tmr,bk}=S;
+  S=norm({...st,tmr,bk,rs:S.rs});
+  fillBr();
+  stash();
+  $('adm').innerHTML=badge();
+  const el=document.activeElement;
+  if(!el||!/INPUT|TEXTAREA|SELECT/.test(el.tagName))render();
+}
+function applyRemoteRs(rs){
   S.rs=Object.entries(rs||{}).map(([id,v])=>({id,...v})).sort((x,y)=>x.t-y.t);
-  applyState(st)}
+  stash();
+  const el=document.activeElement;
+  if(!el||!/INPUT|TEXTAREA|SELECT/.test(el.tagName))render();
+}
+async function pull(){try{
+  const[a,b]=await Promise.all([fetch(CFG.db+'/state.json',{cache:'no-store'}),fetch(CFG.db+'/rs.json',{cache:'no-store'})]);
+  if(!a.ok||!b.ok)throw Error(a.ok?b.status:a.status);
+  const st=await a.json(),rs=await b.json();LS=1;LE='';
+  applyRemoteRs(rs);
+  if(!adm&&st)applyRemoteState(st);
+  else{$('adm').innerHTML=badge()}}
   catch(e){LS=0;LE=String(e.message);$('adm').innerHTML=badge()}}
-function listen(){let d;const f=()=>{clearTimeout(d);d=setTimeout(pull,40)};
+function listen(){
+  let d;const f=()=>{clearTimeout(d);d=setTimeout(pull,80)};
   try{
-    const esS=new EventSource(`${CFG.db}/state.json`);
-    const onSt=e=>{try{const p=JSON.parse(e.data);if(p&&p.path=='/'&&p.data&&typeof p.data=='object'){applyState(p.data);return}}catch(err){}f()};
-    esS.addEventListener('put',onSt);esS.addEventListener('patch',f);
-    esS.onopen=()=>{SO=1;LS=1;$('adm').innerHTML=badge()};
-    esS.onerror=()=>{SO=0}
-    const esR=new EventSource(`${CFG.db}/rs.json`);
-    esR.addEventListener('put',f);esR.addEventListener('patch',f);
+    const esSt=new EventSource(`${CFG.db}/state.json`);
+    esSt.onopen=()=>{SO=1;LS=1;LE='';$('adm').innerHTML=badge()};
+    esSt.onerror=()=>{SO=0};
+    esSt.addEventListener('put',ev=>{try{const p=JSON.parse(ev.data);if(p&&p.path=='/'){LS=1;LE='';applyRemoteState(p.data)}else f()}catch(e){f()}});
+    esSt.addEventListener('patch',f);
+  }catch(e){}
+  try{
+    const esRs=new EventSource(`${CFG.db}/rs.json`);
+    esRs.addEventListener('put',ev=>{try{const p=JSON.parse(ev.data);if(p&&p.path=='/'){applyRemoteRs(p.data)}else f()}catch(e){f()}});
+    esRs.addEventListener('patch',f);
   }catch(e){}
   addEventListener('online',pull);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
-  setInterval(()=>{if(!SO||!LS)pull()},2000);pull()}
+  setInterval(()=>{if(!SO)pull()},2000);
+  pull();
+}
+
 const uid=()=>Math.random().toString(36).slice(2,9);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=i=>S.pl.find(p=>p.id==i)||{name:'—'};
 const TM=i=>S.tm.find(t=>t.id==i)||{name:'A definir',s:null,a:[]};
 const ros=i=>{const t=i&&S.tm.find(x=>x.id==i);return t?[t.s,...t.a]:null};
 const mkM=(a,b,x)=>({id:uid(),a:a||null,b:b||null,ra:ros(a),rb:ros(b),bo:S.bo||3,sets:[[0,0]],st:'wait',log:[],ph:'g',rd:'',...x});
-const res=src=>{if(!src)return null;const[k,i]=src.split(':'),x=gm(i);if(!x||x.st!='done')return null;const w=wins(x);if(w[0]==w[1])return null;return(k=='W')==(w[0]>w[1])?x.a:x.b};
+const res=src=>{if(!src)return null;if(src=='BEST_L3')return bestLoser3();const[k,i]=src.split(':'),x=gm(i);if(!x||x.st!='done')return null;const w=wins(x);if(w[0]==w[1])return null;return(k=='W')==(w[0]>w[1])?x.a:x.b};
 const fillBr=()=>S.mt.forEach(m=>{if(m.st!='wait'||!(m.fa||m.fb))return;if(m.fa){m.a=res(m.fa);m.ra=ros(m.a)}if(m.fb){m.b=res(m.fb);m.rb=ros(m.b)}});
 const gm=i=>S.mt.find(m=>m.id==i);
 const hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
@@ -162,9 +185,12 @@ const nextStep=()=>!S.pl.length?{t:'Cadastre os jogadores do dia.',b:'Cadastrar 
 const banner=()=>{const n=nextStep();return n?`<div class="c" style="border:2px solid var(--gold)"><div class="text-xs mut">Próximo passo</div><div class="font-bold">${n.t}</div><button class="b mt-2 w-full" onclick="${n.go}">${n.b}</button></div>`:''};
 const mod=h=>{mb.innerHTML=h;modal.style.display='flex'};
 const closeM=()=>{modal.style.display='none'};
-const notify=m=>mod(`<h2>🏐 Aviso</h2><p class="text-sm mb-4">${E(m)}</p><button class="b w-full" onclick="closeM()">OK</button>`);
+const notify=m=>mod(`<h2>Aviso</h2><p class="text-sm mb-4">${E(m)}</p><button class="b w-full" onclick="closeM()">OK</button>`);
 let _askCb=null;
-const ask=(m,cb)=>{if(typeof cb=='function'){_askCb=cb;mod(`<h2>⚠️ Confirmação</h2><p class="text-sm mb-4">${E(m)}</p><div class="flex gap-2"><button class="b flex-1" onclick="closeM();if(_askCb)_askCb()">Confirmar</button><button class="b2 flex-1" onclick="closeM()">Cancelar</button></div>`);return false}return true};
+function ask(m,cb){
+  _askCb=cb;
+  mod(`<h2>⚠️ Confirmação</h2><p class="text-sm mb-4">${E(m)}</p><div class="flex gap-2"><button class="b flex-1" onclick="closeM();if(_askCb)_askCb()">Confirmar</button><button class="b2 flex-1" onclick="closeM()">Cancelar</button></div>`);
+}
 let OP=new Set(['pl']),KSEED='rand',K3=true;
 const goA=k=>{OP=new Set([k]);go('admin')};
 
@@ -270,7 +296,7 @@ function tick(){
 }
 setInterval(()=>{if(T.run){T.sec++;if(S.tmr.min>0&&T.sec>=S.tmr.min*60){T.run=false;navigator.vibrate&&navigator.vibrate([300,100,300]);render()}tick()}},1000);
 
-// ---------- Sorteio ----------
+// ---------- Times & Sorteio ----------
 function teamsV(){
   if(!S.tm.length)return`<div class="c text-center"><div class="text-4xl mb-2">👥</div><p class="mut">${can()?'Os times ainda não foram montados.':'O admin ainda não montou os times.'}</p>${can()?`<button class="b mt-3 px-5" onclick="goA('tm')">Montar os times</button>`:''}</div>`;
   return`<h2>👥 Times</h2>`+S.tm.map(t=>`<div class="c"><div class="font-black text-lg">${E(t.name)}${S.fmt=='grp'&&S.gm[t.id]?` <span class="text-xs mut">· Chave ${S.gm[t.id]}</span>`:''}</div><div class="text-sm" style="color:var(--gold)">⭐ ${E(P(t.s).name)} <span class="mut">(capitão/levantador)</span></div><div class="text-sm mt-1">${t.a.map(x=>E(P(x).name)).join(' · ')}</div></div>`).join('')+(can()?`<button class="b2 w-full" onclick="goA('tm')">⚙️ Gerenciar times</button>`:'');
@@ -339,13 +365,13 @@ function delTeam(id){const t=TM(id),n=S.mt.filter(m=>m.a==id||m.b==id).length;
   });
 }
 function build(teams,res){
-  const run=()=>{
+  const goBuild=()=>{
     S.tm=teams.map((t,i)=>({id:uid(),name:t.name||'Time '+(i+1),s:t.s,a:t.a}));S.mt=[];S.cur=null;
     OP=new Set(['tm']);save();go('admin');
     if(res&&res.length)notify('Reservas (ficaram de fora): '+res.map(p=>p.name).join(', '));
   };
-  if(S.tm.length||S.mt.length)ask('Isso substitui os times e apaga as partidas atuais.',run);
-  else run();
+  if(S.tm.length||S.mt.length)ask('Isso substitui os times e apaga as partidas atuais.',goBuild);
+  else goBuild();
 }
 function renT(id,v){v=v.trim();if(v){TM(id).name=v;saveQ()}}
 const rr=ids=>{const o=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)o.push(mkM(ids[i],ids[j],{rd:'Fase de pontos'}));return o};
@@ -396,10 +422,10 @@ function calc(ids){
   S.mt.filter(m=>m.st=='done'&&m.ph!='k').forEach(m=>{const w=wins(m),A=r[m.a],B=r[m.b];if(!A||!B)return;
     A.j++;B.j++;A.sg+=w[0];A.sp+=w[1];B.sg+=w[1];B.sp+=w[0];
     m.sets.forEach(s=>{A.pp+=s[0];A.pc+=s[1];B.pp+=s[1];B.pc+=s[0]});
-    // Cada set vencido vale 1 ponto na classificação (ex: 2x1 -> vencedor ganha 2 pts, perdedor ganha 1 pt)
-    A.pts+=w[0];
-    B.pts+=w[1];
-    if(w[0]>w[1]){A.v++;B.d++}else if(w[1]>w[0]){B.v++;A.d++}});
+    // Vitória sem perder sets (ex: 2x0) = 3 pts; vitória perdendo set (ex: 2x1) = 2 pts ao vencedor e 1 pt ao perdedor
+    if(w[0]>w[1]){A.v++;B.d++;A.pts+=w[1]==0?3:2;B.pts+=w[1]}
+    else if(w[1]>w[0]){B.v++;A.d++;B.pts+=w[0]==0?3:2;A.pts+=w[0]}
+    else{A.pts+=w[0];B.pts+=w[1]}});
   return Object.values(r).sort((x,y)=>y.pts-x.pts||(y.sg-y.sp)-(x.sg-x.sp)||(y.pp-y.pc)-(x.pp-x.pc));
 }
 const stTable=(t,rows)=>`<div class="c overflow-x-auto"><h2>${E(t)}</h2><table style="min-width:460px"><tr><th>#</th><th style="text-align:left">Time</th><th>Pts</th><th>J</th><th>V</th><th>D</th><th>SF</th><th>SC</th><th>PF</th><th>PC</th><th>Sets</th><th>Saldo</th></tr>${rows.map((x,i)=>`<tr><td>${i==0&&x.j?'🎅':i+1}</td><td><b>${E(x.t.name)}</b><div class="text-xs mut">⭐ ${E(P(x.t.s).name)}</div></td><td class="font-black" style="color:var(--gold)">${x.pts}</td><td>${x.j}</td><td>${x.v}</td><td>${x.d}</td><td>${x.sg}</td><td>${x.sp}</td><td>${x.pp}</td><td>${x.pc}</td><td>${x.sg-x.sp}</td><td>${x.pp-x.pc}</td></tr>`).join('')}</table></div>`;
@@ -415,7 +441,7 @@ function tableV(){
   const gs=S.fmt=='grp'?groups().filter(g=>g.t.length):[];
   if(gs.length)h+=gs.map(g=>stTable('Chave '+g.n,calc(g.t))).join('')+(can()?`<button class="b w-full mb-3" onclick="qualM()">🏁 Classificar para o chaveamento</button>`:'');
   else if(S.fmt!='ko'||grp.length)h+=stTable('Classificação',calc());
-  if(gs.length||S.fmt!='ko'||grp.length)h+=`<p class="text-xs mut mb-3">1 set ganho = 1 pt (ex: 2x1 dá 2 pts ao vencedor e 1 pt ao perdedor) · J jogos · V vitórias · D derrotas · SF e SC sets a favor e contra · PF e PC pontos a favor e contra · Sets e Saldo = diferença de sets e de pontos</p>`;
+  if(gs.length||S.fmt!='ko'||grp.length)h+=`<p class="text-xs mut mb-3">Vitória 2x0 = 3 pts · Vitória 2x1 = 2 pts (vencedor) e 1 pt (perdedor) · J jogos · V vitórias · D derrotas · SF e SC sets a favor e contra · PF e PC pontos a favor e contra · Sets e Saldo = diferença de sets e de pontos</p>`;
   if(!S.mt.length)h+=`<div class="c text-center"><p class="mut">Os jogos ainda não foram criados.</p>${can()?`<button class="b mt-3 px-5" onclick="goA('tn')">Escolher formato e gerar jogos</button>`:''}</div>`;
   if(grp.length)h+=`<div class="c"><h2>Próximos jogos</h2>${pd.map(mrow).join('')||'<p class="mut text-sm">Nenhum.</p>'}</div><div class="c"><h2>Histórico</h2>${dn.map(mrow).join('')||'<p class="mut text-sm">Nenhum jogo finalizado.</p>'}</div>`;
   return h;
@@ -461,18 +487,27 @@ async function addR(){
 }
 async function delR(i){ask('Apagar este recado do mural?',async()=>{if(ON){try{await fetch(`${CFG.db}/rs/${i}.json?auth=${await token()}`,{method:'DELETE'});pull()}catch(e){}}else{S.rs=S.rs.filter(r=>r.id!=i);save()}})}
 
-// ---------- Chaves em grupo ----------
+// ---------- Chaves em Grupo & Especial 3 Grupos (10 times: 4-3-3) ----------
 const GL=i=>String.fromCharCode(65+i);
 const groups=()=>Array.from({length:S.ng||0},(_,i)=>({n:GL(i),t:S.tm.filter(t=>(S.gm||{})[t.id]==GL(i)).map(t=>t.id)}));
 function grpUI(){const n=S.tm.length,ng=S.ng||Math.min(4,Math.max(2,n>>1)),L=Array.from({length:ng},(_,i)=>GL(i));if(!S.ng)S.ng=ng;
   return`<div class="p-2 rounded-xl mb-2" style="background:#0B1B3D"><label class="text-xs mut">Quantas chaves? (você escolhe, sem relação com o número de times)</label><div class="flex gap-2 items-center mb-1"><input type="number" min="1" max="26" class="in" style="width:5rem" value="${ng}" onchange="setNg(this.value)">${[2,3,4,5,6].map(k=>`<button class="b3 px-3" onclick="setNg(${k})">${k}</button>`).join('')}</div>
   <div class="text-xs mut mb-2">Chaves: ${L.join(' / ')}</div>
-  <button class="b w-full mb-2" onclick="sortGrp()">🎲 Sortear times nas chaves</button><div class="text-xs mut mb-1">Ou escolha a chave de cada time:</div>
+  <div class="flex gap-2 mb-2"><button class="b flex-1" onclick="sortGrp()">🎲 Sortear igual</button>${n==10?`<button class="b3 flex-1" onclick="sortGrp10()">🎯 3 Grupos (4-3-3)</button>`:''}</div><div class="text-xs mut mb-1">Ou escolha a chave de cada time:</div>
   ${S.tm.map(t=>`<div class="flex items-center gap-2 mb-1"><span class="flex-1 text-sm">${E(t.name)}</span><select class="in" style="width:7.5rem" onchange="setG('${t.id}',this.value)"><option value="">Sem chave</option>${L.map(l=>`<option ${S.gm[t.id]==l?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}
   <div class="text-xs mut mt-2">${groups().map(g=>`<b>Chave ${g.n}:</b> ${g.t.map(i=>E(TM(i).name)).join(', ')||'—'}`).join('<br>')}</div></div>`}
 function setNg(v){const n=Math.round(+v);if(!(n>=1&&n<=26))return notify('Escolha entre 1 e 26 chaves.');S.ng=n;save()}
 function setG(id,v){S.gm={...S.gm};if(v)S.gm[id]=v;else delete S.gm[id];save()}
 function sortGrp(){const ng=S.ng||2;S.gm={};shuf(S.tm.map(t=>t.id)).forEach((id,i)=>S.gm[id]=GL(i%ng));save()}
+function sortGrp10(){
+  if(S.tm.length!=10)return notify('Este formato especial exige exatamente 10 times montados (atualmente há '+S.tm.length+').');
+  S.ng=3;S.gm={};
+  const ids=shuf(S.tm.map(t=>t.id));
+  ids.slice(0,4).forEach(id=>S.gm[id]='A');
+  ids.slice(4,7).forEach(id=>S.gm[id]='B');
+  ids.slice(7,10).forEach(id=>S.gm[id]='C');
+  save();
+}
 function genGrp(){const gs=groups(),un=S.tm.filter(t=>!gs.some(g=>g.t.includes(t.id)));
   if(!gs.length)return notify('Defina o número de chaves.');
   if(un.length)return notify('Estes times estão sem chave: '+un.map(t=>t.name).join(', '));
@@ -488,9 +523,55 @@ function genGrp(){const gs=groups(),un=S.tm.filter(t=>!gs.some(g=>g.t.includes(t
 }
 const kOpts=gs=>[1,2,3,4].filter(k=>{const T=gs.reduce((a,g)=>a+Math.min(k,g.t.length),0);return T>=2&&T<=8});
 function qualM(){const gs=groups().filter(g=>g.t.length),ks=kOpts(gs);
-  if(!ks.length)return notify('Com essas chaves, nenhum número de classificados resulta em 2 a 8 times, que é o tamanho do chaveamento.');
+  const is3=gs.length==3&&gs.every(g=>g.t.length>=2);
+  if(!ks.length&&!is3)return notify('Com essas chaves, nenhum número de classificados resulta em 2 a 8 times, que é o tamanho do chaveamento.');
   const pend=S.mt.some(m=>m.gp&&m.st!='done');
-  mod(`<h2>🏁 Classificar para o chaveamento</h2>${pend?'<p class="text-xs mb-2" style="color:#fb923c">Ainda há jogos das chaves sem terminar.</p>':''}<label class="text-xs mut">Quantos de cada chave se classificam?</label><select id="qk" class="in mb-2">${ks.map(k=>`<option>${k}</option>`).join('')}</select><p class="text-xs mut mb-3">Os cruzamentos são montados automaticamente. Quando o número de classificados não fecha o chaveamento, os melhores colocados ganham folga (avançam direto). Depois confira na aba Chave e toque em Confirmar e publicar.</p><button class="b w-full" onclick="doQual()">Classificar</button><button class="b2 w-full mt-2" onclick="closeM()">Cancelar</button>`)}
+  mod(`<h2>🏁 Classificar para o chaveamento</h2>${pend?'<p class="text-xs mb-2" style="color:#fb923c">Ainda há jogos das chaves sem terminar.</p>':''}
+  ${is3?`<div class="p-3 rounded-xl mb-3" style="background:#0B1B3D;border:1.5px solid #FFCC00">
+    <div class="font-bold text-sm" style="color:var(--gold)">🎯 Formato Especial: 3 Grupos (A, B, C)</div>
+    <p class="text-xs mut mt-1 mb-2">Jogo 1: 1º A x 2º C · Jogo 2: 1º B x 2º A · Jogo 3: 1º C x 2º B.<br>Semifinal: Vencedor J1 x Vencedor J2, e Vencedor J3 x Melhor Perdedor dos 3 jogos.</p>
+    <button class="b w-full" onclick="doQual3Grp()">Gerar Eliminatória 3 Grupos</button>
+  </div>`:''}
+  ${ks.length?`<label class="text-xs mut">Ou classificação padrão (quantos por chave?)</label><select id="qk" class="in mb-2">${ks.map(k=>`<option>${k}</option>`).join('')}</select><button class="b3 w-full" onclick="doQual()">Classificar Padrão</button>`:''}
+  <button class="b2 w-full mt-2" onclick="closeM()">Cancelar</button>`)}
+function doQual3Grp(){
+  const gs=groups().filter(g=>g.t.length);
+  if(gs.length!=3||gs.some(g=>g.t.length<2))return notify('É necessário ter 3 chaves (A, B e C) com pelo menos 2 times cada.');
+  const rA=calc(gs[0].t),rB=calc(gs[1].t),rC=calc(gs[2].t);
+  const run=()=>{
+    closeM();
+    S.mt=S.mt.filter(m=>m.ph!='k');
+    delete S.bk;S.bkp={};
+    const m1=mkM(rA[0].t.id,rC[1].t.id,{ph:'k',k3:'qf1',rd:'Eliminatória — Jogo 1 (1º A x 2º C)'});
+    const m2=mkM(rB[0].t.id,rA[1].t.id,{ph:'k',k3:'qf2',rd:'Eliminatória — Jogo 2 (1º B x 2º A)'});
+    const m3=mkM(rC[0].t.id,rB[1].t.id,{ph:'k',k3:'qf3',rd:'Eliminatória — Jogo 3 (1º C x 2º B)'});
+    const s1=mkM(null,null,{ph:'k',k3:'sf1',rd:'Semifinal 1 (Venc. J1 x Venc. J2)',fa:'W:'+m1.id,fb:'W:'+m2.id});
+    const s2=mkM(null,null,{ph:'k',k3:'sf2',rd:'Semifinal 2 (Venc. J3 x Melhor Perdedor)',fa:'W:'+m3.id,fb:'BEST_L3'});
+    const fn=mkM(null,null,{ph:'k',k3:'fin',rd:'Final',fa:'W:'+s1.id,fb:'W:'+s2.id});
+    const t3=mkM(null,null,{ph:'k',k3:'3rd',rd:'Disputa do 3º lugar',fa:'L:'+s1.id,fb:'L:'+s2.id});
+    S.mt.push(m1,m2,m3,s1,s2,fn,t3);
+    BKV='ko';save();go('bracket');
+  };
+  if(S.mt.some(m=>m.ph=='k'))ask('Isso substituirá o chaveamento eliminatório atual. Continuar?',run);
+  else run();
+}
+function bestLoser3(){
+  const qfs=['qf1','qf2','qf3'].map(k=>S.mt.find(m=>m.k3==k));
+  if(qfs.some(m=>!m||m.st!='done'))return null;
+  const losers=[];
+  qfs.forEach(m=>{
+    const w=wins(m);if(w[0]==w[1])return;
+    const isALoser=w[0]<w[1];
+    const lid=isALoser?m.a:m.b;
+    let pp=0,pc=0;
+    m.sets.forEach(s=>{pp+=isALoser?s[0]:s[1];pc+=isALoser?s[1]:s[0]});
+    const sg=isALoser?w[0]:w[1],sp=isALoser?w[1]:w[0];
+    losers.push({id:lid,sg,sp,sd:sg-sp,pp,pc,pd:pp-pc});
+  });
+  if(losers.length<3)return null;
+  losers.sort((x,y)=>y.sg-x.sg||y.sd-x.sd||y.pd-x.pd||y.pp-x.pp);
+  return losers[0].id;
+}
 function doQual(){const k=+$('qk').value,gs=groups().filter(g=>g.t.length),g=gs.length,R=gs.map(x=>calc(x.t).slice(0,k)),I=R.map(r=>r.map(x=>x.t.id)),full=I.every(r=>r.length==k);
   let m={};
   const cross=pr=>{const b=pr.length==4?'r1_':'r2_';pr.forEach((q,i)=>{m[b+2*i]=q[0];m[b+(2*i+1)]=q[1]})};
@@ -507,7 +588,7 @@ function doQual(){const k=+$('qk').value,gs=groups().filter(g=>g.t.length),g=gs.
   }
   closeM();S.bk=m;BKV='ko';save();go('bracket')}
 
-// ---------- Chaveamento ----------
+// ---------- Chaveamento Visual ----------
 const PAIRS=[['r1_0','r1_1','r2_0'],['r1_2','r1_3','r2_1'],['r1_4','r1_5','r2_2'],['r1_6','r1_7','r2_3'],['r2_0','r2_1','r3_0'],['r2_2','r2_3','r3_1'],['r3_0','r3_1','ch']];
 const RDN={r2:'Quartas de final',r3:'Semifinal',ch:'Final'};
 function effSlots(base){const e={...base};
@@ -531,6 +612,7 @@ function bracketSvg(sl,ed){
   for(const k in BK){const[x,y]=BK[k],id=sl[k],t=id&&S.tm.find(z=>z.id==id),n=t?t.name:'',ch=k=='ch',sh=n.length>(ch?10:14)?n.slice(0,ch?9:13)+'…':n;
     h+=`<g data-slot="${k}" ${ed?`onclick="slotM('${k}')" style="cursor:pointer"`:''}><polygon points="${x+8},${y} ${x+BW},${y} ${x+BW},${y+BH-8} ${x+BW-8},${y+BH} ${x},${y+BH} ${x},${y+8}" fill="${ch?'#FFCC00':'#151515'}" stroke="#FFCC00" stroke-width="2"/><text x="${x+BW/2}" y="${y+20}" text-anchor="middle" font-size="14" font-weight="700" fill="${ch?'#0B1B3D':n?'#fff':'#666'}" style="pointer-events:none">${n?(ch?'🏆 ':'')+E(sh):ch?'🏆':ed?'+':''}</text></g>`}
   return h+'</svg>'}
+
 function grpBracketV(){
   const ng=S.ng||Math.max(2,Math.min(4,(S.tm.length>>1)||2));
   const gs=Array.from({length:ng},(_,i)=>({n:GL(i),t:S.tm.filter(t=>(S.gm||{})[t.id]==GL(i)).map(t=>t.id)}));
@@ -538,8 +620,9 @@ function grpBracketV(){
   const admCtrl=adm?`<div class="c">
     <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
       <span class="text-xs mut">Chaves ativas: <b style="color:var(--gold)">${ng}</b></span>
-      <div class="flex gap-1.5 items-center">
+      <div class="flex gap-1.5 items-center flex-wrap">
         ${[2,3,4,6].map(k=>`<button class="${ng==k?'b':'b3'} px-2.5 py-1 text-xs" onclick="setNg(${k})">${k} chaves</button>`).join('')}
+        ${S.tm.length==10?`<button class="b3 px-2.5 py-1 text-xs" onclick="sortGrp10()">🎯 4-3-3</button>`:''}
         <button class="b3 px-2.5 py-1 text-xs" onclick="sortGrp()">🎲 Sortear</button>
       </div>
     </div>
@@ -547,46 +630,34 @@ function grpBracketV(){
     <div class="flex flex-wrap gap-2">${S.tm.length?S.tm.map(t=>{const g=(S.gm||{})[t.id];return`<div class="${g?'b3':'b'} chip text-xs py-1.5 px-2.5" onpointerdown="dgStart(event,'${t.id}')">${E(t.name)}${g?` <span style="color:var(--gold)">[${g}]</span>`:''}</div>`}).join(''):'<span class="mut text-sm">Monte os times primeiro na aba Admin.</span>'}</div>
     ${un.length?`<div class="text-xs mt-2" style="color:#fb923c">⚠️ Sem chave: ${un.map(t=>E(t.name)).join(', ')}</div>`:''}
   </div>`:'';
-  if(!S.tm.length)return admCtrl+`<div class="c text-center"><div class="text-3xl mb-2">🗂️🎄</div><p class="mut text-sm">Nenhum time montado ainda para exibir nas chaves por grupo.</p></div>`;
+
   const cards=gs.map(g=>{
     const rows=calc(g.t);
-    const gms=S.mt.filter(m=>m.gp==g.n||(g.t.includes(m.a)&&g.t.includes(m.b)&&m.ph!='k'));
-    const teamSlots=rows.length?rows.map((x,idx)=>`
-      <div class="chamfer flex items-center justify-between px-3 py-2 mb-1.5" style="background:#151515;border:1.5px solid ${idx<2&&x.j?'#FFCC00':'#856a00'}">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-xs font-black w-5 text-center" style="color:var(--gold)">${idx==0&&x.j?'🎅':idx+1}</span>
-          <div class="truncate">
-            <div class="text-sm font-bold text-white truncate">${E(x.t.name)}</div>
-            <div class="text-[10px] mut truncate">⭐ ${E(P(x.t.s).name)}</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="text-right">
-            <div class="text-sm font-black" style="color:var(--gold)">${x.pts} <span class="text-[10px] font-normal mut">pts</span></div>
-            <div class="text-[10px] mut">Sets ${x.sg}-${x.sp}</div>
-          </div>
-          ${adm?`<button class="mut text-xs px-1" title="Remover da chave" onclick="setG('${x.t.id}','')">✕</button>`:''}
-        </div>
-      </div>`).join(''):`<div class="text-xs mut text-center py-4 rounded-xl" style="background:#0B1B3D;border:1px dashed #2c4686">${adm?'Arraste um time aqui ou toque em +':'Nenhum time nesta chave'}</div>`;
-    const matchesHtml=gms.length?`<div class="mt-2 pt-2 border-t" style="border-color:#2c4686">
-      <div class="text-[11px] font-bold mut mb-1">Confrontos da Chave ${g.n}</div>
-      ${gms.map(m=>`<div class="flex items-center justify-between text-xs py-1 px-2 rounded mb-1" style="background:#0B1B3D">
-        <span class="truncate flex-1"><b>${E(TM(m.a).name)}</b> x <b>${E(TM(m.b).name)}</b></span>
-        <span class="font-black ml-2" style="color:${m.st=='done'?'var(--gold)':'#b8c2d9'}">${m.st=='wait'?'aguardando':wins(m).join(' x ')}</span>
-      </div>`).join('')}
-    </div>`:'';
-    return`<div data-gslot="${g.n}" class="rounded-2xl p-3 transition-all" style="background:linear-gradient(180deg,#081330 0%,#0f234d 100%);border:2px solid #FFCC00">
-      <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b" style="border-color:#2c4686">
-        <div class="flex items-center gap-1.5">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-black" style="background:#FFCC00;color:#0B1B3D">CHAVE ${g.n}</span>
-          <span class="text-xs mut">${g.t.length} time${g.t.length==1?'':'s'}</span>
-        </div>
-        ${adm?`<button class="b px-2.5 py-1 text-xs" onclick="gSlotM('${g.n}')">+ Time</button>`:'<span>🎄</span>'}
+    const gms=S.mt.filter(m=>m.gp==g.n);
+    const slots=rows.length?rows.map((r,idx)=>`<div class="chamfer flex items-center justify-between px-3 py-2 mb-1.5" style="background:#151515;border:1.5px solid #FFCC00">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xs font-black" style="color:var(--gold)">${idx+1}º</span>
+        <span class="font-bold text-sm truncate">${E(r.t.name)}</span>
       </div>
-      ${teamSlots}
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-xs mut">${r.j}J · ${r.sg}S</span>
+        <span class="text-xs font-black px-1.5 py-0.5 rounded" style="background:#FFCC00;color:#0B1B3D">${r.pts} pts</span>
+        ${adm?`<button class="text-xs text-red-400 pl-1" title="Remover da chave" onclick="setG('${r.t.id}','')">✕</button>`:''}
+      </div>
+    </div>`).join(''):`<div class="chamfer text-center py-3 text-xs mut" style="background:#151515;border:1.5px dashed #FFCC00">Nenhum time nesta chave</div>`;
+
+    const matchesHtml=gms.length?`<div class="mt-2 pt-2 border-t" style="border-color:#2c4686"><div class="text-[11px] mut mb-1">Confrontos da Chave ${g.n}</div>${gms.map(m=>`<div class="flex items-center justify-between text-xs py-1"><span class="truncate flex-1">${E(TM(m.a).name)}</span><b class="px-2" style="color:var(--gold)">${m.st=='wait'?'x':wins(m).join(' x ')}</b><span class="truncate flex-1 text-right">${E(TM(m.b).name)}</span></div>`).join('')}</div>`:'';
+
+    return`<div data-gslot="${g.n}" class="p-3 rounded-2xl transition-colors" style="background:#081330;border:2px solid #FFCC00">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-black text-sm tracking-wider" style="color:var(--gold)">CHAVE ${g.n}</span>
+        ${adm?`<button class="b3 px-2.5 py-0.5 text-xs" onclick="gSlotM('${g.n}')">+ Time</button>`:`<span class="text-xs mut">${g.t.length} times</span>`}
+      </div>
+      ${slots}
       ${matchesHtml}
     </div>`;
   }).join('');
+
   const actions=adm?`<div class="flex gap-2 mt-3">
     <button class="b flex-1" onclick="genGrp()">⚙️ Gerar jogos das chaves</button>
     <button class="b3 flex-1" onclick="qualM()">🏁 Classificar p/ Mata-mata</button>
@@ -596,6 +667,37 @@ function grpBracketV(){
 function gSlotM(g){
   const avail=S.tm.filter(t=>(S.gm||{})[t.id]!=g);
   mod(`<h2>Adicionar time na Chave ${g}</h2>${avail.length?`<div class="grid gap-2">${avail.map(t=>{const cur=(S.gm||{})[t.id];return`<button class="b" onclick="setG('${t.id}','${g}');closeM()">${E(t.name)}${cur?` (mover da Chave ${cur})`:''}</button>`}).join('')}</div>`:'<p class="mut text-sm">Todos os times já estão nesta chave.</p>'}<button class="b2 w-full mt-3" onclick="closeM()">Cancelar</button>`);
+}
+function ko3BracketV(){
+  const k3m=S.mt.filter(m=>m.k3);
+  if(!k3m.length)return'';
+  const card=m=>`<div class="chamfer p-2.5 mb-2" style="background:#151515;border:1.5px solid ${m.st=='done'?'#FFCC00':'#856a00'}">
+    <div class="flex items-center justify-between text-[11px] mb-1">
+      <span class="font-bold" style="color:var(--gold)">${E(m.rd)}</span>
+      <span class="mut">${m.st=='done'?'Finalizado':m.st=='live'?'Ao vivo':'Aguardando'}</span>
+    </div>
+    <div class="flex items-center justify-between text-sm">
+      <span class="truncate flex-1 ${m.st=='done'&&wins(m)[0]>wins(m)[1]?'font-black text-white':'text-gray-200'}">${E(TM(m.a).name)}</span>
+      <span class="font-black px-2" style="color:var(--gold)">${m.st=='wait'?'x':wins(m).join(' x ')}</span>
+      <span class="truncate flex-1 text-right ${m.st=='done'&&wins(m)[1]>wins(m)[0]?'font-black text-white':'text-gray-200'}">${E(TM(m.b).name)}</span>
+    </div>
+    ${m.st!='done'&&adm&&m.a&&m.b?`<button class="b w-full mt-2 py-1 text-xs" onclick="openM('${m.id}');go('live')">🏐 Jogar partida</button>`:''}
+  </div>`;
+  const qfs=['qf1','qf2','qf3'].map(k=>k3m.find(m=>m.k3==k)).filter(Boolean);
+  const sfs=['sf1','sf2'].map(k=>k3m.find(m=>m.k3==k)).filter(Boolean);
+  const fins=['fin','3rd'].map(k=>k3m.find(m=>m.k3==k)).filter(Boolean);
+  return`<div class="c" style="border:2px solid #FFCC00;background:linear-gradient(180deg,#081330 0%,#0f234d 100%)">
+    <div class="flex items-center justify-between mb-3">
+      <h2 style="margin:0">🎯 Eliminatória Especial · 3 Grupos</h2>
+      ${adm?`<button class="b3 px-2.5 py-1 text-xs" onclick="ask('Apagar a eliminatória especial?',()=>{S.mt=S.mt.filter(m=>!m.k3);save()})">🗑 Limpar</button>`:''}
+    </div>
+    <div class="text-xs mut mb-1.5 font-bold">1ª Fase — Cruzamento dos Grupos (A, B e C)</div>
+    ${qfs.map(card).join('')}
+    <div class="text-xs mut mt-3 mb-1.5 font-bold">Semifinais (3 Vencedores + Melhor Perdedor)</div>
+    ${sfs.map(card).join('')}
+    <div class="text-xs mut mt-3 mb-1.5 font-bold">Finais</div>
+    ${fins.map(card).join('')}
+  </div>`;
 }
 function bracketV(){
   const mode=BKV||(S.fmt=='grp'?'grp':'ko');
@@ -607,8 +709,10 @@ function bracketV(){
     </div>
   </div>`;
   if(mode=='grp')return switcher+grpBracketV();
+  const k3Html=ko3BracketV();
+  if(k3Html)return switcher+k3Html;
   const pub=S.bkp||{},has=Object.keys(pub).length>0;
-  if(!adm)return switcher+`<div class="c" style="overflow-x:auto;padding:.6rem">${bracketSvg(effSlots(pub),false)}</div>${has?`<p class="text-xs mut text-center">Atualizado às ${hm(S.bkpt)}</p>`:'<p class="text-sm mut text-center">O chaveamento mata-mata ainda não foi divulgado pelo admin.</p>'}`;
+  if(!adm)return switcher+`<div class="c" style="overflow-x:auto;padding:.6rem">${bracketSvg(effSlots(pub),false)}</div>${has?`<p class="text-xs mut text-center">Atualizado às ${hm(S.bkpt)}</p>`:'<p class="text-sm mut text-center">O chaveamento eliminatório ainda não foi divulgado pelo admin.</p>'}`;
   const dr=draft(),dirty=!same(dr,pub);
   return switcher+`<div class="c"><div class="text-xs mut mb-2">Times — arraste até uma posição (ou toque na posição para escolher o time)</div><div class="flex flex-wrap gap-2">${S.tm.length?S.tm.map(t=>`<div class="b chip" onpointerdown="dgStart(event,'${t.id}')">${E(t.name)}</div>`).join(''):'<span class="mut text-sm">Monte os times primeiro (aba Admin).</span>'}</div></div>
   <div class="c" style="overflow-x:auto;padding:.6rem">${bracketSvg(effSlots(dr),true)}</div>
@@ -619,11 +723,13 @@ function setSlot(k,id){const d={...draft()};if(id)d[k]=id;else delete d[k];S.bk=
 function slotM(k){mod(`<h2>Quem ocupa esta posição?</h2>${S.tm.length?`<div class="grid gap-2">${S.tm.map(t=>`<button class="b" onclick="setSlot('${k}','${t.id}');closeM()">${E(t.name)}</button>`).join('')}</div>`:'<p class="mut text-sm">Nenhum time criado ainda.</p>'}<button class="b3 w-full mt-2" onclick="setSlot('${k}','');closeM()">Limpar posição</button><button class="b2 w-full mt-2" onclick="closeM()">Cancelar</button>`)}
 function pubBk(){S.bkp={...draft()};S.bkpt=Date.now();delete S.bk;save()}
 function clrBk(){ask('Limpar todas as posições do chaveamento? Os espectadores só deixam de ver quando você confirmar e publicar.',()=>{S.bk={};save()})}
+
 let DG=null;
 const slotAt=(x,y)=>{const t=document.elementFromPoint(x,y);return t&&t.closest?t.closest('[data-slot],[data-gslot]'):null};
 function dgStart(e,tid){e.preventDefault();const g=document.createElement('div');g.className='dg';g.textContent=TM(tid).name;document.body.appendChild(g);DG={tid,g};dgMove(e)}
 function dgMove(e){if(!DG)return;DG.g.style.left=e.clientX+'px';DG.g.style.top=e.clientY+'px';document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const s=slotAt(e.clientX,e.clientY);if(s)s.classList.add('hl')}
-function dgEnd(e){if(!DG)return;const s=slotAt(e.clientX,e.clientY),id=DG.tid;DG.g.remove();DG=null;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(s){if(s.hasAttribute('data-slot'))setSlot(s.getAttribute('data-slot'),id);else if(s.hasAttribute('data-gslot'))setG(id,s.getAttribute('data-gslot'))}}
+function dgEnd(e){if(!DG)return;const s=slotAt(e.clientX,e.clientY),id=DG.tid;DG.g.remove();DG=null;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+  if(s){if(s.hasAttribute('data-slot'))setSlot(s.getAttribute('data-slot'),id);else if(s.hasAttribute('data-gslot'))setG(id,s.getAttribute('data-gslot'))}}
 document.addEventListener('pointermove',dgMove);document.addEventListener('pointerup',dgEnd);document.addEventListener('pointercancel',()=>{if(DG){DG.g.remove();DG=null}});
 
 // ---------- QR Code ----------
@@ -638,12 +744,16 @@ function showQR(){
   <button class="b2 w-full mt-3" onclick="closeM()">Fechar</button>`);
   try{new QRCode($('qr'),{text:U(),width:220,height:220,colorDark:'#0B1B3D',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').textContent='QR indisponível (sem conexão).'}
 }
-function copyU(){const ta=document.createElement('textarea');ta.value=U();document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Link copiado!')}catch(e){}ta.remove()}
-function shareU(){navigator.share({title:'Torneio Novo Vôlei',url:U()}).catch(()=>{})}
+function copyU(){
+  const ta=document.createElement('textarea');ta.value=U();document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');notify('Link copiado!')}catch(e){}
+  ta.remove();
+}
+function shareU(){navigator.share({title:'Torneio Novo Vôlei — Natal',url:U()}).catch(()=>{})}
 
 // ---------- Admin ----------
 function adminV(){
-  if(!adm)return`<div class="c"><h2>🎅 Área do Administrador</h2><input id="pw" type="password" autocomplete="off" class="in" placeholder="Senha" onkeydown="if(event.key=='Enter')login()"><button class="b w-full mt-2" onclick="login()">Entrar</button></div>`;
+  if(!adm)return`<div class="c"><h2>🔐 Área do Administrador</h2><input id="pw" type="password" autocomplete="off" class="in" placeholder="Senha" onkeydown="if(event.key=='Enter')login()"><button class="b w-full mt-2" onclick="login()">Entrar</button></div>`;
   return banner()
   +det('pl','1️⃣','Jogadores','Cadastre e marque quem joga hoje',plV())
   +det('tm','2️⃣','Times','Sorteie ou escolha os times e dê nome a eles',tmAdm())
@@ -660,9 +770,9 @@ function logout(){adm=false;localStorage.removeItem('tnv-rt');if(ON)pull();rende
 function resetAll(){ask('Apagar jogadores, times e partidas?',()=>{S.pl=[];S.tm=[];S.mt=[];S.cur=null;save()})}
 function editSets(id){
   const m=gm(id);
-  mod(`<h2>✏️ Editar placar por set</h2><p class="text-xs mut mb-2">Ex: 25-20, 18-25, 15-12</p><input id="esi" class="in mb-3" value="${E(m.sets.map(s=>s.join('-')).join(', '))}"><div class="flex gap-2"><button class="b flex-1" onclick="saveSets('${id}')">Salvar</button><button class="b2 flex-1" onclick="closeM()">Cancelar</button></div>`);
+  mod(`<h2>✏️ Editar Placar</h2><p class="text-xs mut mb-2">Placar por set, separados por vírgula (ex: 25-20,18-25,15-12):</p><input id="esi" class="in mb-3" value="${E(m.sets.map(s=>s.join('-')).join(','))}"><button class="b w-full mb-2" onclick="saveEditSets('${id}')">Salvar</button><button class="b2 w-full" onclick="closeM()">Cancelar</button>`);
 }
-function saveSets(id){
+function saveEditSets(id){
   const m=gm(id),r=$('esi').value;
   const a=r.split(',').map(x=>x.trim().split('-').map(n=>parseInt(n)));
   if(!a.length||a.some(s=>s.length!=2||s.some(n=>isNaN(n)||n<0)))return notify('Formato inválido.');
